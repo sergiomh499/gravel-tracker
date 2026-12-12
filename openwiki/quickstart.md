@@ -107,21 +107,32 @@ Además, `list` (ranking filtrable por tier, `list "Tier S+"`) y `deals --min-di
 
 ---
 
-## Worker Cloud (ejecución 24/7 en GitHub Actions)
+## Worker Cloud: **retirado** (2026-12-12)
+
+El despliegue en la nube está **desactivado**: los workflows de GitHub Actions
+(`gravel_scraper.yml`, `telegram_bot_cloud.yml`) están en estado
+`disabled_manually` y sus ficheros viven en el repo privado
+`sergiomh499/valoracion_bicicleta` bajo `deploy/legacy/github-workflows/*.yml.disabled`.
+Los secrets `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` se han borrado de ambos repos
+y `render.yaml` / `Dockerfile` / `Procfile` están en `deploy/legacy/`.
+
+No queda ningún mecanismo que ejecute el bot solo: ni cron de Actions, ni Render,
+ni servicio en el homelab. La única forma de usarlo es a mano, en local:
 
 ```bash
-python3 gravel_tracker.py cloud-sync          # Copia .env → GitHub Secrets (gh secret set)
-python3 gravel_tracker.py cloud-sync --trigger  # Además dispara una ejecución de prueba del workflow
+python3 gravel_tracker.py --scan        # escaneo puntual
+python3 gravel_tracker.py --bot 1500    # bot interactivo 25 min (long-polling)
 ```
 
-El workflow `.github/workflows/gravel_cloud_worker.yml` corre **cada 3 h** (06/09/12/15/18/21 UTC) con: tests → `audit` → `re-score` → `scan` con alertas Telegram → auto-commit del catálogo. **No hace falta tener el ordenador encendido**: las alertas de chollos llegan al móvil desde GitHub Actions (plan gratuito, ~2.000 min/mes).
+Si se quisiera volver a desplegar: pasos de reversión en
+[`deploy/legacy/RETIRADA-2026-12-12.md`](../deploy/legacy/RETIRADA-2026-12-12.md).
 
-### Automatización con GitHub Actions
+### Cómo era la automatización (histórico)
 
-| Workflow      | Fichero                              | Frecuencia                  | Qué hace                                  |
-|---------------|--------------------------------------|-----------------------------|-------------------------------------------|
-| Scraper       | `.github/workflows/gravel_scraper.yml`   | 3 h (06/09/12/15/18/21 UTC) | Tests + `--validate --sync-doc` + `--scan` + auto-commit |
-| Bot cloud     | `.github/workflows/telegram_bot_cloud.yml` | Cada 30 min             | 25 min de polling del bot con secrets     |
-| Worker 24/7   | `.github/workflows/gravel_cloud_worker.yml` | 3 h (mismas horas) + manual | Tests → audit → re-score → scan → auto-commit |
+| Workflow | Fichero (histórico) | Frecuencia | Qué hacía |
+|----------|--------------------|------------|-----------|
+| Scraper | `.github/workflows/gravel_scraper.yml` | 3 h | tests + `--validate --sync-doc` + `--scan` + auto-commit |
+| Bot cloud | `.github/workflows/telegram_bot_cloud.yml` | 30 min | `--bot 1500` (25 min de polling) + auto-commit |
 
-Todos los workflows commitean `gravel_madrid.db`, `directorio_bicicletas.md` y `catalog_snapshot.json` al finalizar.
+Ambos commiteaban `gravel_madrid.db`, `directorio_bicicletas.md` y
+`catalog_snapshot.json` al terminar. Ya no se ejecutan.
