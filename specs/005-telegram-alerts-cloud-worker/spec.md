@@ -1,5 +1,11 @@
 # Feature Specification: Telegram Alert Formatting & Autonomous Cloud Worker
 
+> **Estado 2026-12-12: implementación RETIRADA.** Este spec describe un worker
+> cloud (`.github/workflows/gravel_cloud_worker.yml`) que nunca llegó a existir y
+> un despliegue en Actions que está deshabilitado. Ver
+> [`deploy/legacy/RETIRADA-2026-12-12.md`](../../deploy/legacy/RETIRADA-2026-12-12.md).
+> Se conserva como documento histórico de diseño.
+
 **Feature Branch**: `005-telegram-alerts-cloud-worker`
 **Created**: 2026-10-10
 **Status**: Draft

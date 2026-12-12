@@ -54,9 +54,16 @@ gravel-tracker/
 │       ├── buycycle.py          # Segunda mano certificada europea
 │       ├── canyon.py            # Outlet directo Canyon
 │       └── [14 scrapers más; lista activa en scrapers/__init__.py]
-├── .github/workflows/
-│   ├── gravel_scraper.yml       # Scraper cada 3 horas (06/09/12/15/18/21 UTC)
-│   ├── telegram_bot_cloud.yml   # Bot en la nube cada 30 minutos
-│   └── gravel_cloud_worker.yml  # Worker autónomo 24/7 (tests + audit + scan + auto-commit)
+├── deploy/legacy/               # Despliegue retirado (2026-12-12): ver RETIRADA-2026-12-12.md
+│   ├── render.yaml              # Antiguo servicio Render gravel-deals-bot (ya no existe en Render)
+│   ├── Dockerfile               # Imagen que arrancaba `--bot`
+│   └── Procfile                 # Procesos web/worker del PaaS
 └── openwiki/                    # Esta documentación
 ```
+
+> **Despliegue retirado el 2026-12-12.** Los workflows de GitHub Actions del bot
+> viven en el repo privado `sergiomh499/valoracion_bicicleta` y están
+> **deshabilitados** (`disabled_manually`). Aquí, `render.yaml`, `Dockerfile` y
+> `Procfile` se han movido a `deploy/legacy/`, fuera del camino de despliegue.
+> El código se conserva: se puede seguir ejecutando a mano (ver quickstart).
+> No hay ningún target (local, homelab o CI) que levante el bot solo.

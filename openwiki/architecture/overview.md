@@ -167,15 +167,26 @@ get_candidate_bikes_for_budget()        # candidatos para el optimizador
 
 ---
 
-## Automatización GitHub Actions
+## Automatización GitHub Actions — **retirada** (2026-12-12)
+
+Los workflows que ejecutaban el bot solos están **deshabilitados**
+(`disabled_manually`) y sus ficheros se movieron a
+`deploy/legacy/github-workflows/*.yml.disabled` en el repo privado
+`sergiomh499/valoracion_bicicleta`. Los secrets `TELEGRAM_*` se borraron de ambos
+repos y `render.yaml` / `Dockerfile` / `Procfile` están en `deploy/legacy/`.
+No queda ningún target que arranque el bot automáticamente; solo ejecución manual
+en local. Reversión: `deploy/legacy/RETIRADA-2026-12-12.md`.
+
+Tabla histórica (ya no corre):
 
 | Workflow | Trigger | Pasos |
 |---|---|---|
-| `gravel_scraper.yml` | cron `0 6,9,12,15,18,21 * * *`, push/PR a main | Python 3.11 → tests → `--validate --sync-doc` → `--scan` → auto-commit (conflictos binarios en la DB se resuelven con `git checkout --theirs gravel_madrid.db`) |
+| `gravel_scraper.yml` | cron `0 6,9,12,15,18,21 * * *`, push/PR a main | Python 3.11 → tests → `--validate --sync-doc` → `--scan` → auto-commit |
 | `telegram_bot_cloud.yml` | cron `*/30 * * * *` | `--bot 1500` (25 min polling) → auto-commit |
-| `gravel_cloud_worker.yml` | cron `0 6,9,12,15,18,21 * * *` + `workflow_dispatch` | tests → `audit --limit 40` → `re-score` → `scan` con `TELEGRAM_*` secrets → auto-commit |
 
-Secrets clonados desde el equipo con `python3 gravel_tracker.py cloud-sync` (CLI `gh secret set TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID`).
+Los secrets se clonaban desde el equipo con `python3 gravel_tracker.py cloud-sync`
+(CLI `gh secret set TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID`); si se vuelve a
+desplegar, hay que re-crearlos.
 
 ---
 
